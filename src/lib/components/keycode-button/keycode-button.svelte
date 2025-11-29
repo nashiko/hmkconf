@@ -19,6 +19,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
   import type { ComponentProps } from "svelte"
   import { KeyButton } from "../key-button"
   import KeycodeButtonTooltip from "./keycode-button-tooltip.svelte"
+  import { globalStateContext } from "$lib/configurator/context.svelte"
 
   const {
     keycode,
@@ -29,14 +30,19 @@ this program. If not, see <https://www.gnu.org/licenses/>.
     showTooltip?: boolean
   } = $props()
 
-  const { name, display } = $derived(getKeycodeMetadata(keycode))
+  const { name, display, legends } = $derived(getKeycodeMetadata(keycode))
+
+  const globalState = globalStateContext.get()
+  const { keyLegend } = $derived(globalState)
 </script>
 
 <KeycodeButtonTooltip {keycode} {showTooltip}>
   <KeyButton {...props}>
     {#each display ?? [name] as Variant, i (i)}
       {#if typeof Variant === "string"}
-        <span>{Variant}</span>
+        <span class={keyLegend !== "us" && legends?.[keyLegend]
+          ? "text-blue-500"
+          : ""}>{Variant}</span>
       {:else}
         <Variant />
       {/if}

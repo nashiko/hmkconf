@@ -16,6 +16,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 <script lang="ts">
   import * as KeyboardEditor from "$lib/components/keyboard-editor"
   import LayerSelect from "$lib/components/layer-select.svelte"
+  import KeyLegendSelect from "$lib/components/key-legend-select.svelte"
   import { Button } from "$lib/components/ui/button"
   import { keyboardContext } from "$lib/keyboard"
   import { remapStateContext } from "../context.svelte"
@@ -30,6 +31,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 <KeyboardEditor.Menubar>
   <LayerSelect bind:layer={() => layer, (v) => remapState.setLayer(v)} />
+  <KeyLegendSelect />
   <div class="flex items-center gap-2">
     <Button
       onclick={() =>

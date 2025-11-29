@@ -138,9 +138,12 @@ export type ConfiguratorTabs =
   | "debug"
   | "settings"
 
+export type KeyLegends = "us" | "uk" | "de" | "jp"
+
 export class ConfiguratorGlobalState {
   tab: ConfiguratorTabs = $state("remap")
   profile = $state(0)
+  keyLegend = $state<KeyLegends>("us")
 
   #remapState: ConfiguratorRemapState
   #performanceState: ConfiguratorPerformanceState
@@ -160,6 +163,10 @@ export class ConfiguratorGlobalState {
     this.#performanceState.reset()
     this.#advancedKeysState.reset()
     this.#gamepadState.reset()
+  }
+
+  setKeyLegend(layout: KeyLegends) {
+    this.keyLegend = layout
   }
 }
 

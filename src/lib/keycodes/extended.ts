@@ -441,6 +441,9 @@ export const extendedKeycodeMetadata: KeycodeMetadata[] = [
   },
   {
     name: "ろ",
+    legends: {
+      jp: "_\n\\",
+    },
     tooltip: "Ro (Int1)",
     keycode: Keycode.KC_INTERNATIONAL_1,
     webCodes: ["IntlRo"],
@@ -455,6 +458,9 @@ export const extendedKeycodeMetadata: KeycodeMetadata[] = [
   },
   {
     name: "¥",
+    legends: {
+      jp: "|\n¥",
+    },
     tooltip: "Yen (Int3)",
     keycode: Keycode.KC_INTERNATIONAL_3,
     webCodes: ["IntlYen"],

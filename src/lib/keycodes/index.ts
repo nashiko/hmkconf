@@ -14,6 +14,7 @@
  */
 
 import { displayUInt16 } from "$lib/integer"
+import { globalStateContext, type KeyLegends } from "$lib/configurator/context.svelte"
 import type { KeyboardMetadata } from "$lib/keyboard/metadata"
 import { Keycode, MO_GET_LAYER, PF_GET_PROFILE } from "$lib/libhmk/keycodes"
 import type { Component } from "svelte"
@@ -43,6 +44,7 @@ export type KeycodeCategory =
 
 export type KeycodeMetadata = {
   name: string
+  legends?: Partial<Record<KeyLegends, string>>
   tooltip?: string
   display?: (string | Component)[]
   keycode: Keycode
@@ -88,7 +90,7 @@ export function getKeycodeMetadata(keycode: Keycode): KeycodeMetadata {
     }
   }
 
-  return (
+  const metadata:KeycodeMetadata =
     keycodeMetadataMap.get(keycode) ?? {
       name: displayUInt16(keycode),
       tooltip: `Unknown Keycode: ${displayUInt16(keycode)}`,
@@ -96,7 +98,14 @@ export function getKeycodeMetadata(keycode: Keycode): KeycodeMetadata {
       webCodes: [],
       category: "Unknown",
     }
-  )
+
+  const { keyLegend } = globalStateContext.get()
+  const name = metadata.legends?.[keyLegend] ?? metadata.name
+
+  return {
+    ...metadata,
+    name
+  }
 }
 
 export function getCategorizedKeycodes({

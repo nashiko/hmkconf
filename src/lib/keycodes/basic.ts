@@ -163,12 +163,18 @@ export const basicKeycodeMetadata: KeycodeMetadata[] = [
   },
   {
     name: "Y",
+    legends: {
+      de: "Z",
+    },
     keycode: Keycode.KC_Y,
     webCodes: ["KeyY"],
     category: "Basic",
   },
   {
     name: "Z",
+    legends: {
+      de: "Y",
+    },
     keycode: Keycode.KC_Z,
     webCodes: ["KeyZ"],
     category: "Basic",
@@ -181,12 +187,21 @@ export const basicKeycodeMetadata: KeycodeMetadata[] = [
   },
   {
     name: "@\n2",
+    legends: {
+      uk: "\"\n2",
+      de: "\"\n2",
+      jp: "\"\n2",
+    },
     keycode: Keycode.KC_2,
     webCodes: ["Digit2"],
     category: "Basic",
   },
   {
     name: "#\n3",
+    legends: {
+      uk: "£\n3",
+      de: "§\n3",
+    },
     keycode: Keycode.KC_3,
     webCodes: ["Digit3"],
     category: "Basic",
@@ -205,60 +220,100 @@ export const basicKeycodeMetadata: KeycodeMetadata[] = [
   },
   {
     name: "^\n6",
+    legends: {
+      de: "&\n6",
+      jp: "&\n6",
+    },
     keycode: Keycode.KC_6,
     webCodes: ["Digit6"],
     category: "Basic",
   },
   {
     name: "&\n7",
+    legends: {
+      de: "/\n7",
+      jp: "'\n7",
+    },
     keycode: Keycode.KC_7,
     webCodes: ["Digit7"],
     category: "Basic",
   },
   {
     name: "*\n8",
+    legends: {
+      de: "(\n8",
+      jp: "(\n8",
+    },
     keycode: Keycode.KC_8,
     webCodes: ["Digit8"],
     category: "Basic",
   },
   {
     name: "(\n9",
+    legends: {
+      de: ")\n9",
+      jp: ")\n9",
+    },
     keycode: Keycode.KC_9,
     webCodes: ["Digit9"],
     category: "Basic",
   },
   {
     name: ")\n0",
+    legends: {
+      de: "=\n0",
+      jp: "\n0",
+    },
     keycode: Keycode.KC_0,
     webCodes: ["Digit0"],
     category: "Basic",
   },
   {
     name: "_\n-",
+    legends: {
+      de: "?\nß",
+      jp: "=\n-",
+    },
     keycode: Keycode.KC_MINUS,
     webCodes: ["Minus"],
     category: "Basic",
   },
   {
     name: "+\n=",
+    legends: {
+      de: "`\n'",
+      jp: "~\n^",
+    },
     keycode: Keycode.KC_EQUAL,
     webCodes: ["Equal"],
     category: "Basic",
   },
   {
     name: "{\n[",
+    legends: {
+      de: "Ü",
+      jp: "`\n@",
+    },
     keycode: Keycode.KC_LEFT_BRACKET,
     webCodes: ["BracketLeft"],
     category: "Basic",
   },
   {
     name: "}\n]",
+    legends: {
+      de: "*\n+",
+      jp: "{\n[",
+    },
     keycode: Keycode.KC_RIGHT_BRACKET,
     webCodes: ["BracketRight"],
     category: "Basic",
   },
   {
     name: "|\n\\",
+    legends: {
+      de: "'\n#",
+      jp: "}\n]",
+    },
     keycode: Keycode.KC_BACKSLASH,
     webCodes: ["Backslash"],
     category: "Basic",
@@ -273,42 +328,69 @@ export const basicKeycodeMetadata: KeycodeMetadata[] = [
   },
   {
     name: ":\n;",
+    legends: {
+      de: "Ö",
+      jp: "+\n;",
+    },
     keycode: Keycode.KC_SEMICOLON,
     webCodes: ["Semicolon"],
     category: "Basic",
   },
   {
     name: "\"\n'",
+    legends: {
+      uk: "@\n'",
+      de: "Ä",
+      jp: "*\n:",
+    },
     keycode: Keycode.KC_QUOTE,
     webCodes: ["Quote"],
     category: "Basic",
   },
   {
     name: "~\n`",
+    legends: {
+      uk: "`\n¬",
+      de: "°\n^",
+      jp: "半角\n全角",
+    },
     keycode: Keycode.KC_GRAVE,
     webCodes: ["Backquote"],
     category: "Basic",
   },
   {
     name: "<\n,",
+    legends: {
+      de: ";\,^",
+    },
     keycode: Keycode.KC_COMMA,
     webCodes: ["Comma"],
     category: "Basic",
   },
   {
     name: ">\n.",
+    legends: {
+      de: ":\n.",
+    },
     keycode: Keycode.KC_DOT,
     webCodes: ["Period"],
     category: "Basic",
   },
   {
     name: "?\n/",
+    legends: {
+      de: "_\n-",
+    },
     keycode: Keycode.KC_SLASH,
     webCodes: ["Slash"],
     category: "Basic",
   },
   {
     name: "ISO\n\\",
+    legends: {
+      uk: "#\n~", 
+      de: ">\n<",
+    },
     keycode: Keycode.KC_NONUS_BACKSLASH,
     webCodes: ["IntlBackslash"],
     category: "Basic",
